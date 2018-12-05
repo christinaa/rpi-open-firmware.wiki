@@ -1,11 +1,18 @@
-# Building Instructions
+## Objective
 
 The objective of this page is to give a complete guide on how to cross compile the open firmware on an X86 machine. You must first build Julian Brown's [VC4 Toolchain](https://github.com/itszor/vc4-toolchain) before you build the open firmware.
 
 
-## Suggested Linux Distributions for Cross Compilation on X86
+## Linux Distributions for Cross Compilation on X86
+
+It is best practice to start with the suggested distributions.
+
+**Suggested Linux Distributions**
 * Ubuntu 16.04
 * Debian 9
+
+**Alternative Linux Distributions**
+* Arch Linux
 
 ## Create a Project Folder
 
@@ -21,17 +28,16 @@ The name of this folder is not important, but creating a new project folder is g
 
 ## Build Julian Brown's [VC4 Toolchain](https://github.com/itszor/vc4-toolchain)
 
-### Install an ARM Toolchain
-
-There are numerous ways of accomplishing this based on your Linux distribution. Adding the repository below worked for Ubuntu 16.04. 
-
-`add-apt-repository ppa:ubuntu-toolchain-r/test`
-
-`apt-get update`
 
 ### Install VC4 Toolchain Dependencies
 
+**For Ubuntu 16.04 and Debian 9:**
+
 `apt install gcc-6 g++-6 cmake texinfo libgmp-dev libmpc-dev libmpfr-dev flex bison`
+
+**For Arch Linux:**
+
+`pacman -S gcc-6 g++-6 cmake textinfo gmp libmpc libmpfr flex bison`
 
 ### Clone the VC4 Toolchain Repository
 
@@ -53,6 +59,29 @@ CGEN is not necessary to build the open firmware. You need to comment out line 1
 
 This will give you a vc4-targeted toolchain in `$(pwd)/prefix/bin`. Compilers for both C and C++ should have been built.
 
+***
+### Install an ARM Toolchain
+
+There are numerous ways of accomplishing this based on your Linux distribution.
+
+**For Ubuntu 16.04:**
+
+```
+add-apt-repository ppa:ubuntu-toolchain-r/test
+apt-get update
+apt-get install arm-gcc-none-eabi
+```
+
+**For Debian 9:**
+
+```
+apt-get update
+apt-get install gcc-arm-none-eabi binutils-arm-none-eabi
+```
+
+**For Arch Linux:**
+
+`pacman -S arm-none-eabi-{binutils,gcc,newlib,gdb}`
 
 ***
 
