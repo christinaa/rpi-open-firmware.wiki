@@ -41,7 +41,7 @@ The name of this folder is not important, but creating a new project folder is g
 
 ### Clone the VC4 Toolchain Repository
 
-`git clone --recursive https://github.com/puppeh/vc4-toolchain.git`
+`git clone --recursive https://github.com/itszor/vc4-toolchain`
 
 `cd vc4-toolchain/`
 
